@@ -1,0 +1,13 @@
+{
+  "sample_rows": 300,
+  "checked_values": 11400,
+  "mismatches": 0,
+  "dates": [
+    "2019-11-01",
+    "2020-01-01",
+    "2020-02-15"
+  ],
+  "seed": 42,
+  "method": "independent Python aggregation of sampled users from raw CSVs",
+  "errors": []
+}

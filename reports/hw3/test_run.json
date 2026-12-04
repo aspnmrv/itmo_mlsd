@@ -1,0 +1,23 @@
+{
+  "frozen_config_sha256": "8b9563becfb9f03191347ff4890d7955d2aba04466f7b7c7e17b78fdae3fcc44",
+  "evaluated_dates": [
+    "2020-02-01",
+    "2020-02-02",
+    "2020-02-03",
+    "2020-02-04",
+    "2020-02-05",
+    "2020-02-06",
+    "2020-02-07",
+    "2020-02-08",
+    "2020-02-09",
+    "2020-02-10",
+    "2020-02-11",
+    "2020-02-12",
+    "2020-02-13",
+    "2020-02-14",
+    "2020-02-15"
+  ],
+  "seconds": 49.509181207977235,
+  "interpretation": "15 overlapping daily horizons; descriptive offline evidence, no independent-day significance claim",
+  "test_used_for_tuning": false
+}
