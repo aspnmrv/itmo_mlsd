@@ -8,7 +8,7 @@ import numpy as np
 import polars as pl
 
 from propensity.data import MONTHS, WINDOWS
-from propensity.paths import reports_dir
+from propensity.paths import data_dir, reports_dir
 
 
 def main():
@@ -16,12 +16,12 @@ def main():
     # Three dates cover initial partial history, validation and the last test horizon.
     checks = [
         ("train", "2019-11-01"),
-        ("validation", "2020-01-01"),
+        ("validation", "2019-12-19"),
         ("test", "2020-02-15"),
     ]
     samples = []
     for split, ds in checks:
-        path = root / "data/processed/hw3" / split / ds
+        path = data_dir(root) / split / ds
         features = pl.read_parquet(path / "features.parquet").sample(n=100, seed=42)
         labels = pl.read_parquet(path / "targets.parquet")
         samples.append(features.join(labels, on=["user_id", "prediction_date"]))

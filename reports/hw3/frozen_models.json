@@ -3,30 +3,30 @@
     "purchase_7d": {
       "depth": 6,
       "iterations": 160,
-      "validation_ap": 0.1817542209558394,
-      "validation_lift_at_10pct": 7.1349205204940205,
-      "model_sha256": "6f513c8f21e8133ec1578ef339201e0dcb4f04f3e563da0762a76d85f4383b5f"
+      "validation_ap": 0.12154924783360047,
+      "validation_lift_at_10pct": 6.546745240753684,
+      "model_sha256": "ea220f8deb9cf21ee1bb722e80d7ff2d063d6d037a85d1ec2d364c417493fef5"
     },
     "purchase_14d": {
       "depth": 6,
       "iterations": 160,
-      "validation_ap": 0.26427843887609953,
-      "validation_lift_at_10pct": 6.934901229427244,
-      "model_sha256": "de6dedd1b7ed2c70a4a89bdd65a7f6ed7723e15746ff04df98f11140bd30e86a"
+      "validation_ap": 0.18788163771632121,
+      "validation_lift_at_10pct": 6.629785683492069,
+      "model_sha256": "d6861ac9390ce6dc3d41110d8dc86b3748400248075e26d585fea70a42709704"
     },
     "return_7d": {
       "depth": 6,
       "iterations": 160,
-      "validation_ap": 0.44873359730958107,
-      "validation_lift_at_10pct": 4.271858880590143,
-      "model_sha256": "b15267b4e59c744d203d6924d39c46270e1744bb966689f35d1d7fc0db92fce6"
+      "validation_ap": 0.3906733192291551,
+      "validation_lift_at_10pct": 4.20174655178351,
+      "model_sha256": "62ca50c4c47d027762197705f4832d13602adbc9d284e658c68a6418ede823ff"
     },
     "return_14d": {
       "depth": 6,
       "iterations": 160,
-      "validation_ap": 0.5319905873662859,
-      "validation_lift_at_10pct": 3.8478769636641474,
-      "model_sha256": "956073cb19dd3c0f7d0b75ac32985ac2d2456d2a1d5f7d5a142c780167bec01d"
+      "validation_ap": 0.4686112598671537,
+      "validation_lift_at_10pct": 3.9048646078035447,
+      "model_sha256": "630ff0256deb8bd35c0e5c820628d4b97e6f2b24f134eb2dcf948b2bb138a62a"
     }
   },
   "features": [
@@ -68,59 +68,59 @@
   "calibrators": {
     "catboost": {
       "purchase_7d": {
-        "enabled": false,
-        "slope": 1.0,
-        "intercept": 0.0,
-        "oof_log_loss_gain": 0.0020297917770322194
+        "enabled": true,
+        "slope": 1.1006567870626074,
+        "intercept": 0.4904938848630331,
+        "oof_log_loss_gain": 0.005903530936311463
       },
       "purchase_14d": {
         "enabled": true,
-        "slope": 1.1338860462113582,
-        "intercept": 0.509625937572776,
-        "oof_log_loss_gain": 0.0074319615931600636
+        "slope": 1.1166194563829006,
+        "intercept": 0.4704376239673099,
+        "oof_log_loss_gain": 0.006667047004043192
       },
       "return_7d": {
         "enabled": false,
         "slope": 1.0,
         "intercept": 0.0,
-        "oof_log_loss_gain": 0.001566564396427328
+        "oof_log_loss_gain": 0.0025682177361540104
       },
       "return_14d": {
         "enabled": false,
         "slope": 1.0,
         "intercept": 0.0,
-        "oof_log_loss_gain": 0.004726560461574492
+        "oof_log_loss_gain": 0.002068617968394193
       }
     },
     "empirical": {
       "purchase_7d": {
         "enabled": true,
-        "slope": 1.0438218033116557,
-        "intercept": -0.10058467670383074,
-        "oof_log_loss_gain": 0.007343697589672238
+        "slope": 1.0486084522432995,
+        "intercept": -0.12902853540266843,
+        "oof_log_loss_gain": 0.010156045603607167
       },
       "purchase_14d": {
-        "enabled": false,
-        "slope": 1.0,
-        "intercept": 0.0,
-        "oof_log_loss_gain": 0.004781967630182016
+        "enabled": true,
+        "slope": 1.048095378922997,
+        "intercept": -0.1004286494736368,
+        "oof_log_loss_gain": 0.007775469273348934
       },
       "return_7d": {
         "enabled": false,
         "slope": 1.0,
         "intercept": 0.0,
-        "oof_log_loss_gain": 0.0010598228677914934
+        "oof_log_loss_gain": 0.0015079391765513428
       },
       "return_14d": {
         "enabled": false,
         "slope": 1.0,
         "intercept": 0.0,
-        "oof_log_loss_gain": 0.0006465756415202639
+        "oof_log_loss_gain": 0.0012052705576273137
       }
     }
   },
-  "empirical_sha256": "289c2b96fa20a31f27bb2462cb7616409606958b449f56754ef35fad6ffb2ea4",
-  "plan_sha256": "3f1b85515d69db4297c8c7e63bfbea24f784ceb72947c6d7911b7a53336ed482",
+  "empirical_sha256": "e9b401d089f95c4c00b58e0ec4954ea00f5fb4c3d4e835f66227936956ee130e",
+  "plan_sha256": "1cb52afaee5d172d281f9dbe0e098833aae676939890901a6719b525d05151ae",
   "calibration_dates": [
     "2020-01-11",
     "2020-01-12",

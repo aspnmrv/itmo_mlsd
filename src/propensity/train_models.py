@@ -21,7 +21,7 @@ from propensity.baselines import (
 from propensity.data import SPLITS, TARGETS, code_hash
 from propensity.metrics import evaluate
 from propensity.modeling import get_feature_names, load_full_date, training_mask
-from propensity.paths import models_dir, reports_dir
+from propensity.paths import data_dir, models_dir, reports_dir
 
 PARAMS = dict(
     iterations=160,
@@ -39,7 +39,7 @@ PARAMS = dict(
 def main():
     root = Path(__file__).resolve().parents[2]
     reports = reports_dir(root)
-    data = root / "data/processed/hw3"
+    data = data_dir(root)
     models = models_dir(root)
     models.mkdir(parents=True, exist_ok=True)
     if (reports / "test_daily.csv").exists():
@@ -56,7 +56,7 @@ def main():
         "evaluation_sampling": "full population each date",
         "calibration_selection": "3 user-disjoint folds within calibration; apply sigmoid if mean daily OOF LogLoss improves >=0.5% and Brier does not increase",
         "test_gate": "each target: AP and Lift@10% >=1.05 times strongest recency baseline; LogLoss and Brier <=1.01 times selected empirical baseline",
-        "test_policy": "one fixed-model final evaluation, no hyperparameter updates after test",
+        "test_policy": "split correction after review; February test previously inspected in hw3; unchanged candidates and selection rules, no tuning on test",
     }
     (reports / "model_experiment_plan.json").write_text(
         json.dumps(plan, indent=2) + "\n"

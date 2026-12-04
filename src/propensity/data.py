@@ -172,8 +172,8 @@ def dates(start: str, end: str) -> list[date]:
 
 
 SPLITS = {
-    "train": dates("2019-11-01", "2019-12-17"),
-    "validation": dates("2020-01-01", "2020-01-10"),
+    "train": dates("2019-11-01", "2019-12-05"),
+    "validation": dates("2019-12-19", "2019-12-28"),
     "calibration": dates("2020-01-11", "2020-01-17"),
     "test": dates("2020-02-01", "2020-02-15"),
 }
@@ -185,12 +185,11 @@ def validate_splits() -> None:
         raise ValueError("Overlapping prediction dates")
     for earlier, later in [
         ("train", "validation"),
-        ("validation", "test"),
+        ("validation", "calibration"),
         ("calibration", "test"),
     ]:
         if max(SPLITS[earlier]) + timedelta(days=14) > min(SPLITS[later]):
             raise ValueError(f"Unobserved {earlier} labels at {later} start")
-    # Calibration is retrospective after validation model selection, before test.
 
 
 def code_hash() -> str:

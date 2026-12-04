@@ -1,4 +1,4 @@
-"""Separate experiment reports/models while reusing prepared daily data."""
+"""Separate experiment reports/models and prepared data by run."""
 
 import os
 import re
@@ -18,3 +18,7 @@ def reports_dir(root: Path):
 
 def models_dir(root: Path):
     return root / "data/models" / run_name()
+
+
+def data_dir(root: Path):
+    return root / "data/processed" / run_name()

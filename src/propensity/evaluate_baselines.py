@@ -17,12 +17,12 @@ from propensity.baselines import (
 )
 from propensity.data import SPLITS, TARGETS, code_hash
 from propensity.metrics import evaluate
-from propensity.paths import reports_dir
+from propensity.paths import data_dir, reports_dir
 
 
 def main():
     root = Path(__file__).resolve().parents[2]
-    data = root / "data/processed/hw3"
+    data = data_dir(root)
     reports = reports_dir(root)
     manifest = json.loads((reports / "data_manifest.json").read_text())
     if manifest["code_sha256"] != code_hash():

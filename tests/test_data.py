@@ -2,6 +2,7 @@
 
 import unittest
 from datetime import date, timedelta
+from unittest.mock import patch
 
 import polars as pl
 from polars.testing import assert_frame_equal
@@ -89,6 +90,14 @@ class SnapshotTests(unittest.TestCase):
 
     def test_split_boundaries(self):
         validate_splits()
+
+    def test_validation_labels_must_end_before_calibration(self):
+        from propensity.data import SPLITS
+
+        invalid = {**SPLITS, "validation": [date(2020, 1, 10)]}
+        with patch("propensity.data.SPLITS", invalid):
+            with self.assertRaisesRegex(ValueError, "validation labels at calibration"):
+                validate_splits()
 
 
 if __name__ == "__main__":

@@ -14,13 +14,13 @@ from propensity.baselines import EmpiricalRecency
 from propensity.data import SPLITS, TARGETS
 from propensity.metrics import tie_keys
 from propensity.modeling import apply_sigmoid, fit_sigmoid, load_full_date
-from propensity.paths import models_dir, reports_dir
+from propensity.paths import data_dir, models_dir, reports_dir
 
 
 def main():
     root = Path(__file__).resolve().parents[2]
     reports = reports_dir(root)
-    data = root / "data/processed/hw3"
+    data = data_dir(root)
     metadata = json.loads((reports / "model_selection.json").read_text())
     if (reports / "test_daily.csv").exists():
         raise RuntimeError(

@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from propensity.paths import models_dir, reports_dir
+from propensity.paths import data_dir, models_dir, reports_dir
 
 
 class ExperimentPathTests(unittest.TestCase):
@@ -13,6 +13,7 @@ class ExperimentPathTests(unittest.TestCase):
         with patch.dict("os.environ", {"PROPENSITY_RUN": "hw3_reproduction"}):
             self.assertEqual(reports_dir(root), root / "reports/hw3_reproduction")
             self.assertEqual(models_dir(root), root / "data/models/hw3_reproduction")
+            self.assertEqual(data_dir(root), root / "data/processed/hw3_reproduction")
 
     def test_run_name_cannot_escape_project(self):
         with patch.dict("os.environ", {"PROPENSITY_RUN": "../../outside"}):

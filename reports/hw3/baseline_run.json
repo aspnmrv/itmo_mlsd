@@ -1,6 +1,6 @@
 {
-  "fit_seconds": 0.9020787910558283,
-  "total_seconds": 9.694352874998003,
+  "fit_seconds": 0.6592714576981962,
+  "total_seconds": 11.696693666744977,
   "evaluated_split": "validation",
   "test_evaluated": false,
   "calibration_split_used": false,
@@ -8,9 +8,9 @@
   "top_k": "ceil(n*fraction); equal scores ordered by SplitMix64(user_id+42), then user_id",
   "summary": "unweighted mean/std/min/max of daily metrics; std is not a confidence interval",
   "probability_metrics": "only empirical_recency and constant_train_rate; raw -recency is not a probability",
-  "data_code_sha256": "3592d368b21e162c6fbde914e9e110f1486048fef7f7a45ca430f392ae9c0c78",
+  "data_code_sha256": "df87bd7aa76e15f65cc7ce663a71d2483a0a9574b67604f4e4ba2a1895ece735",
   "code_sha256": {
-    "evaluate_baselines.py": "7fb190416b0d66fb8ae4d59eddf8690ed0b7903153649e37e13868ddb3a2c7b9",
+    "evaluate_baselines.py": "57c8a0f958977d37bc64c7ebdf0c5ff14e690b3e1af11f184a2f74502ff44ccb",
     "baselines.py": "4b07febd17c656a587fadd48f688dcf5ee97b5670b8daa11ca49186e2f043dbf",
     "metrics.py": "807eb2c7a6cc331d74af1a9e1d5145c77ca6c62c166099fb73546ecb04c11e34"
   },

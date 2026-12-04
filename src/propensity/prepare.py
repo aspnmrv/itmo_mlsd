@@ -18,12 +18,12 @@ from propensity.data import (
     validate_days,
     validate_splits,
 )
-from propensity.paths import reports_dir
+from propensity.paths import data_dir, reports_dir
 
 
 def main():
     root = Path(__file__).resolve().parents[2]
-    output = root / "data/processed/hw3"
+    output = data_dir(root)
     reports = reports_dir(root)
     output.mkdir(parents=True, exist_ok=True)
     reports.mkdir(parents=True, exist_ok=True)
