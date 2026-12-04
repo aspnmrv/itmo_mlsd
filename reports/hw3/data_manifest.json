@@ -1,0 +1,172 @@
+{
+  "source": {
+    "first_date": "2019-10-01",
+    "last_date": "2020-02-29",
+    "user_days": 2804904
+  },
+  "source_files": {
+    "aggregation_version": 1,
+    "files": [
+      {
+        "name": "2019-Oct.csv",
+        "bytes": 482542278,
+        "mtime_ns": 1793393086628136425
+      },
+      {
+        "name": "2019-Nov.csv",
+        "bytes": 545839412,
+        "mtime_ns": 1793393085959017218
+      },
+      {
+        "name": "2019-Dec.csv",
+        "bytes": 415302972,
+        "mtime_ns": 1793393085190477531
+      },
+      {
+        "name": "2020-Jan.csv",
+        "bytes": 501792804,
+        "mtime_ns": 1793393088016262829
+      },
+      {
+        "name": "2020-Feb.csv",
+        "bytes": 488799986,
+        "mtime_ns": 1793393087293163015
+      }
+    ]
+  },
+  "code_sha256": "df87bd7aa76e15f65cc7ce663a71d2483a0a9574b67604f4e4ba2a1895ece735",
+  "feature_schema": {
+    "user_id": "Int64",
+    "recency_days": "Float32",
+    "days_since_last_purchase": "Float32",
+    "events_7d": "Float32",
+    "sessions_7d": "Float32",
+    "views_7d": "Float32",
+    "carts_7d": "Float32",
+    "purchases_7d": "Float32",
+    "active_days_7d": "Float32",
+    "events_30d": "Float32",
+    "sessions_30d": "Float32",
+    "views_30d": "Float32",
+    "carts_30d": "Float32",
+    "purchases_30d": "Float32",
+    "active_days_30d": "Float32",
+    "events_60d": "Float32",
+    "sessions_60d": "Float32",
+    "views_60d": "Float32",
+    "carts_60d": "Float32",
+    "purchases_60d": "Float32",
+    "active_days_60d": "Float32",
+    "events_90d": "Float32",
+    "sessions_90d": "Float32",
+    "views_90d": "Float32",
+    "carts_90d": "Float32",
+    "purchases_90d": "Float32",
+    "active_days_90d": "Float32",
+    "no_purchase_history": "Float32",
+    "observed_days_60d": "Float32",
+    "observed_days_90d": "Float32",
+    "incomplete_60d": "Float32",
+    "incomplete_90d": "Float32",
+    "weekday": "Float32",
+    "prediction_date": "Date",
+    "events_daily_trend": "Float32",
+    "purchases_daily_trend": "Float32"
+  },
+  "targets": [
+    "purchase_7d",
+    "purchase_14d",
+    "return_7d",
+    "return_14d"
+  ],
+  "population_days": 14,
+  "timezone": "UTC",
+  "sampling": "all eligible users, daily snapshots",
+  "splits": {
+    "train": [
+      "2019-11-01",
+      "2019-11-02",
+      "2019-11-03",
+      "2019-11-04",
+      "2019-11-05",
+      "2019-11-06",
+      "2019-11-07",
+      "2019-11-08",
+      "2019-11-09",
+      "2019-11-10",
+      "2019-11-11",
+      "2019-11-12",
+      "2019-11-13",
+      "2019-11-14",
+      "2019-11-15",
+      "2019-11-16",
+      "2019-11-17",
+      "2019-11-18",
+      "2019-11-19",
+      "2019-11-20",
+      "2019-11-21",
+      "2019-11-22",
+      "2019-11-23",
+      "2019-11-24",
+      "2019-11-25",
+      "2019-11-26",
+      "2019-11-27",
+      "2019-11-28",
+      "2019-11-29",
+      "2019-11-30",
+      "2019-12-01",
+      "2019-12-02",
+      "2019-12-03",
+      "2019-12-04",
+      "2019-12-05"
+    ],
+    "validation": [
+      "2019-12-19",
+      "2019-12-20",
+      "2019-12-21",
+      "2019-12-22",
+      "2019-12-23",
+      "2019-12-24",
+      "2019-12-25",
+      "2019-12-26",
+      "2019-12-27",
+      "2019-12-28"
+    ],
+    "calibration": [
+      "2020-01-11",
+      "2020-01-12",
+      "2020-01-13",
+      "2020-01-14",
+      "2020-01-15",
+      "2020-01-16",
+      "2020-01-17"
+    ],
+    "test": [
+      "2020-02-01",
+      "2020-02-02",
+      "2020-02-03",
+      "2020-02-04",
+      "2020-02-05",
+      "2020-02-06",
+      "2020-02-07",
+      "2020-02-08",
+      "2020-02-09",
+      "2020-02-10",
+      "2020-02-11",
+      "2020-02-12",
+      "2020-02-13",
+      "2020-02-14",
+      "2020-02-15"
+    ]
+  },
+  "checks": [
+    "unique keys",
+    "no missing/nonfinite features",
+    "recency 1..14",
+    "target implications",
+    "complete calendar",
+    "split label availability"
+  ],
+  "preparation_seconds": 11.821429209318012,
+  "parquet_bytes": 260871368
+}

@@ -1,0 +1,25 @@
+{
+  "frozen_config_sha256": "366b2cb87faee88a0fc4fab73ca0ff7447df33b7d49efb41903f8603da1c22aa",
+  "evaluated_dates": [
+    "2020-02-01",
+    "2020-02-02",
+    "2020-02-03",
+    "2020-02-04",
+    "2020-02-05",
+    "2020-02-06",
+    "2020-02-07",
+    "2020-02-08",
+    "2020-02-09",
+    "2020-02-10",
+    "2020-02-11",
+    "2020-02-12",
+    "2020-02-13",
+    "2020-02-14",
+    "2020-02-15"
+  ],
+  "seconds": 51.20469904085621,
+  "interpretation": "15 overlapping daily horizons; descriptive offline evidence, no independent-day significance claim",
+  "test_used_for_tuning": false,
+  "test_previously_evaluated_in": "hw3",
+  "rerun_reason": "Correct validation/calibration label overlap after review"
+}

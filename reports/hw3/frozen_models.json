@@ -1,0 +1,135 @@
+{
+  "models": {
+    "purchase_7d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.12154924783360047,
+      "validation_lift_at_10pct": 6.546745240753684,
+      "model_sha256": "ea220f8deb9cf21ee1bb722e80d7ff2d063d6d037a85d1ec2d364c417493fef5"
+    },
+    "purchase_14d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.18788163771632121,
+      "validation_lift_at_10pct": 6.629785683492069,
+      "model_sha256": "d6861ac9390ce6dc3d41110d8dc86b3748400248075e26d585fea70a42709704"
+    },
+    "return_7d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.3906733192291551,
+      "validation_lift_at_10pct": 4.20174655178351,
+      "model_sha256": "62ca50c4c47d027762197705f4832d13602adbc9d284e658c68a6418ede823ff"
+    },
+    "return_14d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.4686112598671537,
+      "validation_lift_at_10pct": 3.9048646078035447,
+      "model_sha256": "630ff0256deb8bd35c0e5c820628d4b97e6f2b24f134eb2dcf948b2bb138a62a"
+    }
+  },
+  "features": [
+    "recency_days",
+    "days_since_last_purchase",
+    "events_7d",
+    "sessions_7d",
+    "views_7d",
+    "carts_7d",
+    "purchases_7d",
+    "active_days_7d",
+    "events_30d",
+    "sessions_30d",
+    "views_30d",
+    "carts_30d",
+    "purchases_30d",
+    "active_days_30d",
+    "events_60d",
+    "sessions_60d",
+    "views_60d",
+    "carts_60d",
+    "purchases_60d",
+    "active_days_60d",
+    "events_90d",
+    "sessions_90d",
+    "views_90d",
+    "carts_90d",
+    "purchases_90d",
+    "active_days_90d",
+    "no_purchase_history",
+    "observed_days_60d",
+    "observed_days_90d",
+    "incomplete_60d",
+    "incomplete_90d",
+    "weekday",
+    "events_daily_trend",
+    "purchases_daily_trend"
+  ],
+  "calibrators": {
+    "catboost": {
+      "purchase_7d": {
+        "enabled": true,
+        "slope": 1.1006567870626074,
+        "intercept": 0.4904938848630331,
+        "oof_log_loss_gain": 0.005903530936311463
+      },
+      "purchase_14d": {
+        "enabled": true,
+        "slope": 1.1166194563829006,
+        "intercept": 0.4704376239673099,
+        "oof_log_loss_gain": 0.006667047004043192
+      },
+      "return_7d": {
+        "enabled": false,
+        "slope": 1.0,
+        "intercept": 0.0,
+        "oof_log_loss_gain": 0.0025682177361540104
+      },
+      "return_14d": {
+        "enabled": false,
+        "slope": 1.0,
+        "intercept": 0.0,
+        "oof_log_loss_gain": 0.002068617968394193
+      }
+    },
+    "empirical": {
+      "purchase_7d": {
+        "enabled": true,
+        "slope": 1.0486084522432995,
+        "intercept": -0.12902853540266843,
+        "oof_log_loss_gain": 0.010156045603607167
+      },
+      "purchase_14d": {
+        "enabled": true,
+        "slope": 1.048095378922997,
+        "intercept": -0.1004286494736368,
+        "oof_log_loss_gain": 0.007775469273348934
+      },
+      "return_7d": {
+        "enabled": false,
+        "slope": 1.0,
+        "intercept": 0.0,
+        "oof_log_loss_gain": 0.0015079391765513428
+      },
+      "return_14d": {
+        "enabled": false,
+        "slope": 1.0,
+        "intercept": 0.0,
+        "oof_log_loss_gain": 0.0012052705576273137
+      }
+    }
+  },
+  "empirical_sha256": "e9b401d089f95c4c00b58e0ec4954ea00f5fb4c3d4e835f66227936956ee130e",
+  "plan_sha256": "1cb52afaee5d172d281f9dbe0e098833aae676939890901a6719b525d05151ae",
+  "calibration_dates": [
+    "2020-01-11",
+    "2020-01-12",
+    "2020-01-13",
+    "2020-01-14",
+    "2020-01-15",
+    "2020-01-16",
+    "2020-01-17"
+  ],
+  "calibration_validation": "3 folds by hashed user_id, same users never in fit and holdout; same dates in both, not a future temporal estimate",
+  "test_evaluated": false
+}
