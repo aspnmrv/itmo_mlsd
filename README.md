@@ -112,3 +112,24 @@ uv run python -m propensity.evaluate_models
 
 Reports and models are saved in `reports/$PROPENSITY_RUN/` and
 `data/models/$PROPENSITY_RUN/`. Use a different name for each run.
+
+## Homework 4 — batch inference
+
+From the project root on macOS or Linux, run the inference tests on a small
+generated dataset. They also create their own test models:
+
+```bash
+uv sync --locked
+PYTHONPATH=src uv run python -m unittest discover -s tests -p 'test_infer.py' -v
+```
+
+To score the project data, first follow the [Homework 3 setup](#воспроизведение-эксперимента).
+Use the same run name you used for training:
+
+```bash
+PROPENSITY_RUN=hw3_reproduction PYTHONPATH=src uv run python -m propensity.infer --prediction-date 2020-02-01
+```
+
+For this date, the command prints a JSON record with `status` set to `success`
+and writes 828,200 predictions for 207,050 users to
+`data/predictions/prediction_date=2020-02-01/scores.parquet`.

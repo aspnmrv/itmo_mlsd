@@ -1,0 +1,25 @@
+{
+  "platform": "macOS-14.5-arm64-arm-64bit",
+  "machine": "arm64",
+  "python": "3.12.12 (main, Jan 27 2026, 23:41:44) [Clang 21.1.4 ]",
+  "logical_cpus": 8,
+  "polars_threads": 4,
+  "catboost_threads": 4,
+  "batch_size": 50000,
+  "time_limit_seconds": 300,
+  "memory_limit_gib": 4,
+  "scope": "Fresh process, imports, loading daily aggregates/models, features, scores, validation, publication; raw CSV aggregation excluded.",
+  "cache": "OS file cache is not cleared; these are not cold disk measurements.",
+  "scales": "Half: even user IDs; double: copied histories with disjoint user IDs; full: original history.",
+  "baseline": "Same full feature pipeline; also loads/validates CatBoost bundle. Conservative comparison, not optimized baseline serving.",
+  "versions": {
+    "polars": "2.1.0",
+    "catboost": "1.2.10",
+    "numpy": "2.5.4"
+  },
+  "artifact_sha256": {
+    "src/propensity/infer.py": "6e90697799bb2ee5e00697dee48ac12807187b98c6209582a779405888d781ba",
+    "src/propensity/data.py": "df87bd7aa76e15f65cc7ce663a71d2483a0a9574b67604f4e4ba2a1895ece735",
+    "reports/hw3/frozen_models.json": "366b2cb87faee88a0fc4fab73ca0ff7447df33b7d49efb41903f8603da1c22aa"
+  }
+}
