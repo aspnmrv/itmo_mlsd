@@ -38,7 +38,7 @@ The initial scope focuses on **batch inference**, without real-time predictions 
 - **Ruff** — linting and formatting.
 - **pre-commit** — automated code quality checks.
 
-The ML and data processing stack will be defined during system development.
+The current ML and data processing stack includes CatBoost, Polars, pandas and scikit-learn.
 
 ## Getting Started
 
@@ -54,7 +54,7 @@ cd itmo_mlsd
 Install dependencies and Git hooks:
 
 ```bash
-uv sync
+uv sync --locked
 uv run pre-commit install
 ```
 
@@ -84,4 +84,52 @@ Detailed system design documentation, including requirements, data pipelines, mo
 
 ## Project Status
 
-**In development** — system design and initial project setup.
+**In development** — baselines and CatBoost evaluated; pilot plan prepared.
+
+## Homework 3
+
+See the [modeling notebook](notebooks/02_modeling.ipynb) for saved results and the
+[design document](docs/ml_system_design_doc.md#3-подготовка-пилота) for the pilot plan.
+Code is in `src/propensity/`, reports are in `reports/hw3/`.
+
+<a id="воспроизведение-эксперимента"></a>
+### Reproducing the experiment
+
+Download the five monthly CSV files using the [EDA notebook](notebooks/01_eda_cosmetics.ipynb)
+into `data/raw/`. Select `.venv/bin/python` as the notebook interpreter.
+To reproduce the experiment, run from the project root with a new run name:
+
+```bash
+export PROPENSITY_RUN=hw3_reproduction
+export PYTHONPATH=src
+uv run python -m propensity.prepare
+uv run python -m propensity.audit
+uv run python -m propensity.evaluate_baselines
+uv run python -m propensity.train_models
+uv run python -m propensity.calibrate_models
+uv run python -m propensity.evaluate_models
+```
+
+Reports and models are saved in `reports/$PROPENSITY_RUN/` and
+`data/models/$PROPENSITY_RUN/`. Use a different name for each run.
+
+## Homework 4 — batch inference
+
+From the project root on macOS or Linux, run the inference tests on a small
+generated dataset. They also create their own test models:
+
+```bash
+uv sync --locked
+PYTHONPATH=src uv run python -m unittest discover -s tests -p 'test_infer.py' -v
+```
+
+To score the project data, first follow the [Homework 3 setup](#воспроизведение-эксперимента).
+Use the same run name you used for training:
+
+```bash
+PROPENSITY_RUN=hw3_reproduction PYTHONPATH=src uv run python -m propensity.infer --prediction-date 2020-02-01
+```
+
+For this date, the command prints a JSON record with `status` set to `success`
+and writes 828,200 predictions for 207,050 users to
+`data/predictions/prediction_date=2020-02-01/scores.parquet`.

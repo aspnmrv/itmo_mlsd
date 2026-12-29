@@ -1,0 +1,26 @@
+{
+  "prediction_date": "2020-02-01",
+  "users": 207050,
+  "predictions": 828200,
+  "repeat_scores_identical": true,
+  "max_absolute_error_against_hw3": {
+    "purchase_7d": 0.0,
+    "purchase_14d": 0.0,
+    "return_7d": 0.0,
+    "return_14d": 0.0
+  },
+  "total_seconds": 0.6114865406416357,
+  "cli_boundary_checks": {
+    "2020-03-01": {
+      "exit_code": 0,
+      "status": "success",
+      "users": 200975,
+      "predictions": 803900
+    },
+    "2020-03-02": {
+      "exit_code": 1,
+      "status": "failed",
+      "error": "ValueError: History must cover every required day through prediction_date - 1"
+    }
+  }
+}

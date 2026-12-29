@@ -1,0 +1,84 @@
+{
+  "features": [
+    "recency_days",
+    "days_since_last_purchase",
+    "events_7d",
+    "sessions_7d",
+    "views_7d",
+    "carts_7d",
+    "purchases_7d",
+    "active_days_7d",
+    "events_30d",
+    "sessions_30d",
+    "views_30d",
+    "carts_30d",
+    "purchases_30d",
+    "active_days_30d",
+    "events_60d",
+    "sessions_60d",
+    "views_60d",
+    "carts_60d",
+    "purchases_60d",
+    "active_days_60d",
+    "events_90d",
+    "sessions_90d",
+    "views_90d",
+    "carts_90d",
+    "purchases_90d",
+    "active_days_90d",
+    "no_purchase_history",
+    "observed_days_60d",
+    "observed_days_90d",
+    "incomplete_60d",
+    "incomplete_90d",
+    "weekday",
+    "events_daily_trend",
+    "purchases_daily_trend"
+  ],
+  "selection": {
+    "purchase_7d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.12154924783360047,
+      "validation_lift_at_10pct": 6.546745240753684,
+      "model_sha256": "ea220f8deb9cf21ee1bb722e80d7ff2d063d6d037a85d1ec2d364c417493fef5"
+    },
+    "purchase_14d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.18788163771632121,
+      "validation_lift_at_10pct": 6.629785683492069,
+      "model_sha256": "d6861ac9390ce6dc3d41110d8dc86b3748400248075e26d585fea70a42709704"
+    },
+    "return_7d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.3906733192291551,
+      "validation_lift_at_10pct": 4.20174655178351,
+      "model_sha256": "62ca50c4c47d027762197705f4832d13602adbc9d284e658c68a6418ede823ff"
+    },
+    "return_14d": {
+      "depth": 6,
+      "iterations": 160,
+      "validation_ap": 0.4686112598671537,
+      "validation_lift_at_10pct": 3.9048646078035447,
+      "model_sha256": "630ff0256deb8bd35c0e5c820628d4b97e6f2b24f134eb2dcf948b2bb138a62a"
+    }
+  },
+  "params": {
+    "iterations": 160,
+    "learning_rate": 0.08,
+    "loss_function": "Logloss",
+    "random_seed": 42,
+    "thread_count": 4,
+    "border_count": 64,
+    "l2_leaf_reg": 5,
+    "boosting_type": "Plain",
+    "allow_writing_files": false
+  },
+  "train_rows": 1292730,
+  "train_seconds": 155.65871141571552,
+  "peak_rss_mib": 1313.359375,
+  "data_code_sha256": "df87bd7aa76e15f65cc7ce663a71d2483a0a9574b67604f4e4ba2a1895ece735",
+  "test_evaluated": false
+}
