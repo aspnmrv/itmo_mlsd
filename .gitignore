@@ -230,3 +230,5 @@ __marimo__/
 .DS_Store
 
 data/
+# Local verification runs; keep the submitted hw3 reports
+reports/hw3_reproduction*/

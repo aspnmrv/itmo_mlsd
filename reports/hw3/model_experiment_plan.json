@@ -1,0 +1,34 @@
+{
+  "candidates": [
+    {
+      "depth": 4,
+      "iterations": 160,
+      "learning_rate": 0.08,
+      "loss_function": "Logloss",
+      "random_seed": 42,
+      "thread_count": 4,
+      "border_count": 64,
+      "l2_leaf_reg": 5,
+      "boosting_type": "Plain",
+      "allow_writing_files": false
+    },
+    {
+      "depth": 6,
+      "iterations": 160,
+      "learning_rate": 0.08,
+      "loss_function": "Logloss",
+      "random_seed": 42,
+      "thread_count": 4,
+      "border_count": 64,
+      "l2_leaf_reg": 5,
+      "boosting_type": "Plain",
+      "allow_writing_files": false
+    }
+  ],
+  "selection": "largest mean daily validation AP, then Lift@10%, then shallower depth",
+  "train_sampling": "20% hash sample separately for each date, no label stratification",
+  "evaluation_sampling": "full population each date",
+  "calibration_selection": "3 user-disjoint folds within calibration; apply sigmoid if mean daily OOF LogLoss improves >=0.5% and Brier does not increase",
+  "test_gate": "each target: AP and Lift@10% >=1.05 times strongest recency baseline; LogLoss and Brier <=1.01 times selected empirical baseline",
+  "test_policy": "split correction after review; February test previously inspected in hw3; unchanged candidates and selection rules, no tuning on test"
+}
